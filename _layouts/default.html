@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{%- assign name = page.title | default: site.title -%}
+{%- assign about = page.description | default: site.description %}
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+<meta name="description" content="{{ about | escape }}">
+<meta property="og:title" content="{{ name | escape }}">
+<meta property="og:description" content="{{ about | escape }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/font/pretendard.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head><body{% if page.layout == 'post' %} class="reading"{% endif %} data-list="{{ '/posts/' | relative_url }}" data-title="{{ site.title | escape }}">
+<div class="wrap">
+<header class="side"><canvas id="dust" aria-hidden="true"></canvas>
+ <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+ <div class="seek"><input class="find" id="find" type="search" placeholder="글 찾기" aria-label="글 찾기. #을 붙이면 태그로 찾습니다" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hints" aria-autocomplete="list"><div class="hints" id="hints" role="listbox" aria-label="태그 추천" hidden></div></div>
+ <nav class="menu" id="menu" aria-label="메뉴" data-at="{% if page.url == '/' %}@home{% else %}{{ page.categories | join: '/' | escape }}{% endif %}">
+  <a href="{{ '/' | relative_url }}" data-c="@home">Home</a>
+{%- for m in site.data.menu %}
+  <a href="{{ '/posts/' | relative_url }}?c={{ m.name | url_encode }}" data-c="{{ m.name | escape }}">{{ m.name | escape }}</a>
+{%- for s in m.sub %}{% assign key = m.name | append: '/' | append: s %}
+  <a class="sub" href="{{ '/posts/' | relative_url }}?c={{ key | url_encode }}" data-c="{{ key | escape }}">{{ s | escape }}</a>
+{%- endfor %}{% endfor %}
+ </nav>
+ <nav class="out" aria-label="바깥 링크">{% for l in site.links %}<a href="{{ l.url }}">{{ l.name | escape }}</a>{% endfor %}</nav>
+</header>
+<main class="page">
+{{ content }}
+ <section id="list"{% unless page.url == '/posts/' %} hidden{% endunless %}><h1 class="head" id="head">모든 글<span>{{ site.posts.size }}</span></h1>
+  <ol class="list" id="items">{% if page.url == '/posts/' %}{% for p in site.posts %}
+   <li><a href="{{ p.url | relative_url }}"><h2>{{ p.title | escape }}</h2><p>{{ p.description | escape }}</p></a></li>{% endfor %}{% endif %}</ol>
+  <nav class="pages" id="pages" aria-label="쪽"></nav></section>
+ <aside class="rail list-rail" id="listrail"{% unless page.url == '/posts/' %} hidden{% endunless %}><div><nav class="topics" id="topics" aria-label="하위 주제"></nav><h3>태그</h3><nav class="tags" id="tags"></nav></div></aside>
+</main></div>
+{%- comment %} 글 찾기에 쓰는 목록. 빌드할 때 모든 글에서 만들어진다. {% endcomment %}
+<script type="application/json" id="index">[{% for p in site.posts %}{"url":{{ p.url | relative_url | jsonify | replace: '<', '\u003c' }},"title":{{ p.title | jsonify | replace: '<', '\u003c' }},"about":{{ p.description | default: '' | jsonify | replace: '<', '\u003c' }},"cat":{{ p.categories | join: '/' | jsonify | replace: '<', '\u003c' }},"date":"{{ p.date | date: '%Y. %-m. %-d.' }}","tags":{{ p.tags | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body></html>

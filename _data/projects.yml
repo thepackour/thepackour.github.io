@@ -1,0 +1,29 @@
+# 첫 화면의 프로젝트. 적힌 순서대로 나옵니다.
+# image를 빼면 이름이 적힌 표지가 대신 나옵니다. 이미지는 가로 16, 세로 10 비율이 잘 맞습니다.
+- name: Stock-olm
+  description: 뉴스, 정서, 기술, 재무를 나눠 보는 에이전트가 신호를 정하는 모의투자 실험
+  tags: [Python]
+  url: https://stock-olm.sublumen.xyz
+  image: /assets/img/stock-olm.jpg
+- name: Aether Labens
+  description: 벽에 부딪힐 때까지 이동하며 색상 블록을 고르는 웹 게임
+  tags: [Go]
+  url: https://aether-labens.sublumen.xyz
+  image: /assets/img/aether-labens.jpg
+- name: sublumen.xyz
+  description: 프로젝트와 글을 모아 두는 개인 사이트
+  tags: [Vue, Go]
+  url: https://sublumen.xyz
+  image: /assets/img/sublumen.jpg
+- name: homekeeper
+  description: IoT 기말 프로젝트
+  tags: [Python]
+  url: https://github.com/thepackour/homekeeper
+- name: puangs-christmas
+  description: 앱 개발 팀 프로젝트
+  tags: [Java]
+  url: https://github.com/thepackour/puangs-christmas
+- name: zpai-april-fools
+  description: 2026년 ZP 만우절 이벤트
+  tags: [HTML]
+  url: https://github.com/thepackour/zpai-april-fools
