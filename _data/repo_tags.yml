@@ -1,7 +1,33 @@
-# 저장소에 붙일 해시태그. "저장소 이름: [태그, 태그]" 형식이고, 적지 않은 저장소는 태그 없이 나옵니다.
-sublumen-stockolm: [모의투자, 에이전트]
-aether-labens: [웹게임]
-sublumen-main: [Go, SQLite, Blender]
-homekeeper: [IoT]
-puangs-christmas: [팀프로젝트]
-dongne-reservation: [백엔드]
+# 저장소 이름별 해시태그. 첫 화면의 저장소와, 그 저장소에 연결된 프로젝트에 똑같이 나옵니다.
+# 한 줄에 한 종류씩, 아래 순서대로 세 줄로 보입니다. 없는 종류는 빼면 그 줄이 나오지 않습니다.
+#   what: 무엇을 만들었는지
+#   how: 무엇으로 만들었는지
+#   from: 어디서 만들었는지 (개인 프로젝트면 뺍니다)
+sublumen-stockolm:
+  what: [모의투자, Multi-Agent]
+  how: [Python, FastAPI, LangGraph]
+aether-labens:
+  what: [웹 게임]
+  how: [Go, Vue, PixiJS]
+puangs-christmas:
+  what: [모바일 게임]
+  how: [Kotlin, Spring Boot]
+  from: [팀 프로젝트]
+sublumen-main:
+  what: [개인 사이트]
+  how: [Vue, Go, SQLite, Blender]
+zpai-april-fools:
+  what: [챗봇]
+  how: [Vue, Flask]
+  from: [ZeroPage]
+homekeeper:
+  what: [IoT]
+  how: [Python, MQTT, Arduino]
+  from: [기말 프로젝트]
+OHPS-helper:
+  what: [디스코드 봇]
+  how: [Python, discord.py]
+dongne-reservation:
+  what: [백엔드]
+  how: [Java, Spring Boot]
+  from: [동문네트워크]

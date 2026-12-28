@@ -11,7 +11,9 @@ layout: default
   <div class="reel"><button class="arrow" id="prev" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
    <div class="works" id="works" tabindex="0" role="region" aria-label="프로젝트 목록">
 {%- for w in site.data.projects %}
-    <a href="{{ w.url }}">{% if w.image %}<img src="{{ w.image | relative_url }}" alt="{{ w.name | escape }} 화면">{% else %}<div class="cover" aria-hidden="true">{{ w.name | escape }}</div>{% endif %}<h3>{{ w.name | escape }}</h3><p>{{ w.description | escape }}</p><small class="hash">{% for t in w.tags %}<b>#{{ t | escape }}</b>{% endfor %}</small></a>
+    <a href="{{ w.url }}">{% if w.image %}<img src="{{ w.image | relative_url }}" alt="{{ w.name | escape }} 화면">{% else %}<div class="cover" aria-hidden="true">{{ w.name | escape }}</div>{% endif %}<h3>{{ w.name | escape }}</h3><p>{{ w.description | escape }}</p>
+{%- assign tags = site.data.repo_tags[w.repo] %}{% assign kinds = 'what,how,from' | split: ',' %}
+{%- for k in kinds %}{% if tags[k].size > 0 %}<small class="hash {{ k }}">{% for t in tags[k] %}<b>#{{ t | escape }}</b> {% endfor %}</small>{% endif %}{% endfor %}</a>
 {%- endfor %}
    </div>
    <button class="arrow" id="next" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>

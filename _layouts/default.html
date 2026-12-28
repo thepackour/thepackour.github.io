@@ -11,7 +11,7 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="stylesheet" href="{{ '/assets/font/pretendard.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head><body{% if page.layout == 'post' %} class="reading"{% endif %} data-list="{{ '/posts/' | relative_url }}" data-title="{{ site.title | escape }}">
 <div class="wrap">
 <header class="side"><canvas id="dust" aria-hidden="true"></canvas>
@@ -37,5 +37,5 @@
 </main></div>
 {%- comment %} 글 찾기에 쓰는 목록. 빌드할 때 모든 글에서 만들어진다. {% endcomment %}
 <script type="application/json" id="index">[{% for p in site.posts %}{"url":{{ p.url | relative_url | jsonify | replace: '<', '\u003c' }},"title":{{ p.title | jsonify | replace: '<', '\u003c' }},"about":{{ p.description | default: '' | jsonify | replace: '<', '\u003c' }},"cat":{{ p.categories | join: '/' | jsonify | replace: '<', '\u003c' }},"date":"{{ p.date | date: '%Y. %-m. %-d.' }}","tags":{{ p.tags | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script src="{{ '/assets/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body></html>

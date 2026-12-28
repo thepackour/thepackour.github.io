@@ -66,7 +66,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .repos a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:15px 0;border-bottom:1px solid var(--line);align-content:start}
 .repos h3{margin:0;font-size:16.5px;font-weight:620;color:var(--ink);transition:color .2s}
 .repos span,.repos p{font-size:14px;color:var(--soft)}.repos p{margin:0;grid-column:1/-1}
-.hash b{font-weight:500;color:var(--acc);margin-right:10px}
+.works .hash+.hash{margin-top:2px}.hash.how b{color:#db9a62}.hash.from b{color:#b87a56}
+.hash b{white-space:nowrap;font-weight:500;color:var(--acc);margin-right:10px}
 .rail{font-size:14px;color:var(--soft)}
 .rail>div{position:sticky;top:36px}
 .rail h3{margin:0 0 10px;font:650 15px/1.4 var(--sans);color:var(--ink)}
