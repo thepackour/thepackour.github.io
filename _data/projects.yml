@@ -1,29 +1,28 @@
 # 첫 화면의 프로젝트. 적힌 순서대로 나옵니다.
 # image를 빼면 이름이 적힌 표지가 대신 나옵니다. 이미지는 가로 16, 세로 10 비율이 잘 맞습니다.
 - name: Stock-olm
-  description: 뉴스, 정서, 기술, 재무를 나눠 보는 에이전트가 신호를 정하는 모의투자 실험
-  tags: [Python]
+  description: 멀티 에이전트 기반 주식 자동 매매 서비스
+  tags: [모의투자, Multi-Agent]
   url: https://stock-olm.sublumen.xyz
   image: /assets/img/stock-olm.jpg
 - name: Aether Labens
-  description: 벽에 부딪힐 때까지 이동하며 색상 블록을 고르는 웹 게임
-  tags: [Go]
+  description: 리코셰 로봇을 모티브로 한 실시간 멀티 플레이 웹 게임
+  tags: [웹 게임]
   url: https://aether-labens.sublumen.xyz
   image: /assets/img/aether-labens.jpg
+- name: Puang's Christmess
+  description: 앱 개발 팀 프로젝트
+  tags: [모바일 게임, Kotlin, Spring Boot]
+  url: https://github.com/thepackour/puangs-christmas/releases
+  image: /assets/img/puangs-christmas.jpg
 - name: sublumen.xyz
-  description: 프로젝트와 글을 모아 두는 개인 사이트
-  tags: [Vue, Go]
+  description: 개인 사이트
+  tags: [Blender]
   url: https://sublumen.xyz
   image: /assets/img/sublumen.jpg
-- name: homekeeper
-  description: IoT 기말 프로젝트
-  tags: [Python]
-  url: https://github.com/thepackour/homekeeper
-- name: puangs-christmas
-  description: 앱 개발 팀 프로젝트
-  tags: [Java]
-  url: https://github.com/thepackour/puangs-christmas
-- name: zpai-april-fools
-  description: 2026년 ZP 만우절 이벤트
-  tags: [HTML]
-  url: https://github.com/thepackour/zpai-april-fools
+- name: ZPAI
+  description: 2026년 ZeroPage 만우절 이벤트
+  tags: [ZeroPage]
+  url: ai.zeropage.org
+  image: /assets/img/zpai.jpg
+- name: 
