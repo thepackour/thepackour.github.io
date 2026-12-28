@@ -20,6 +20,7 @@
   description: ADOFAI OHPS (One Hand Players Square) 관련 서비스
   repo: OHPS
   url: https://ohps.sublumen.xyz
+  image: /assets/img/ohps.png
 - name: ZPAI
   description: 2026년 ZeroPage 만우절 이벤트
   repo: zpai-april-fools
