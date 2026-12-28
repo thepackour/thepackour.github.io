@@ -1,6 +1,6 @@
 # 왼쪽 메뉴이자 글 카테고리입니다.
 # 글의 categories에는 여기 적힌 이름을 그대로 씁니다. 예: categories: [Study, 스터디 1]
-- name: Projects
+- name: Project
   sub: [sublumen.xyz, Aether Labens]
 - name: Study
   sub: [스터디 1, 스터디 2]
