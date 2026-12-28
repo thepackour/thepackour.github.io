@@ -3,6 +3,6 @@
 - name: Project
   sub: [sublumen.xyz, Aether Labens]
 - name: Study
-  sub: [스터디 1, 스터디 2]
+  sub: [AI 기초, ]
 - name: Etc
-  sub: [기타 주제 1, 기타 주제 2]
+  sub: [ZeroPage]
