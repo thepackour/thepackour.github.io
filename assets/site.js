@@ -86,6 +86,8 @@ if(reel){
 
 // ---- 첫 화면: 공개 저장소를 GitHub에서 불러온다. 요청 한도가 있어 10분 동안은 받아 둔 것을 쓴다 ----
 const box=$('repos');
+// 태그는 what, how, from 순서로 한 줄씩. 없는 종류는 건너뛴다
+const rows=tags=>['what','how','from'].filter(k=>tags[k]?.length).map(k=>`<p class="hash">${tags[k].map(t=>`<b>#${esc(t)}</b>`).join(" ")}</p>`).join('');
 if(box)(async()=>{
  const{user,show}=box.dataset,hide=JSON.parse(box.dataset.hide)||[],tags=JSON.parse(box.dataset.tags)||{},key='repos-'+user;let all;
  try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Date.now()-s.at<6e5)all=s.all}catch{}
@@ -94,7 +96,7 @@ if(box)(async()=>{
    all=(await r.json()).map(p=>({name:p.name,about:p.description||'',url:p.html_url,at:p.pushed_at}));
    try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),all}))}catch{}}
   const day=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'numeric',day:'numeric'});
-  box.innerHTML=all.filter(p=>!hide.includes(p.name)).slice(0,+show||6).map(p=>`<a href="${esc(p.url)}"><h3>${esc(p.name)}</h3><p>${p.about?esc(p.about)+' · ':''}${day.format(new Date(p.at))} 업데이트</p><p class="hash">${(tags[p.name]||[]).map(t=>`<b>#${esc(t)}</b>`).join('')}</p></a>`).join('')||'<p class="empty">아직 공개 저장소가 없어요.</p>';
+  box.innerHTML=all.filter(p=>!hide.includes(p.name)).slice(0,+show||6).map(p=>`<a href="${esc(p.url)}"><h3>${esc(p.name)}</h3><p>${p.about?esc(p.about)+' · ':''}${day.format(new Date(p.at))} 업데이트</p>${rows(tags[p.name]||{})}</a>`).join('')||'<p class="empty">아직 공개 저장소가 없어요.</p>';
  }catch{box.innerHTML='<p class="empty">저장소를 불러오지 못했어요. 위의 "GitHub에서 모두 보기"로 볼 수 있어요.</p>'}})();
 
 // ---- 먼지: 사이드바 사진 속에서만 ----

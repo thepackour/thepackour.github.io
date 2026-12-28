@@ -17,6 +17,6 @@ https://thepackour.github.io 의 소스입니다. Jekyll로 만들었고, `main`
 | 블로그 이름, 프로필, 왼쪽 아래 링크 | `_config.yml` |
 | 메뉴와 카테고리 | `_data/menu.yml` |
 | 프로젝트 | `_data/projects.yml` |
-| 저장소 해시태그 | `_data/repo_tags.yml` |
+| 프로젝트와 저장소의 해시태그(what, how, from) | `_data/repo_tags.yml` |
 
 폰트는 [Pretendard](https://github.com/orioncactus/pretendard)입니다(SIL Open Font License, `assets/font/LICENSE.txt`).
