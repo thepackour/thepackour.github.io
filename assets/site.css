@@ -57,14 +57,14 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .works a:hover .cover{filter:brightness(1.18)}
 .works img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:6px;border:1px solid var(--line);transition:filter .25s}
 .works a:hover img{filter:brightness(1.18)}.works a:hover h3,.repos a:hover h3{color:var(--acc)}
-.works h3{margin:14px 0 2px;font-size:18px;font-weight:680;color:var(--ink);transition:color .2s}
+.works h3{margin:16px 0 4px;font-size:24px;line-height:1.35;letter-spacing:-.02em;font-weight:680;color:var(--ink);transition:color .2s}
 .works p{margin:0;font-size:15px;line-height:1.65}.works small{display:block;margin-top:6px;font-size:13.5px;color:var(--soft)}
 .brief{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .brief a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:550;font-size:17px}
 .brief a:hover{color:var(--acc)}.brief span{font-size:14px;font-weight:400;color:var(--soft)}
 .repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;border-top:1px solid var(--line)}
 .repos a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:15px 0;border-bottom:1px solid var(--line);align-content:start}
-.repos h3{margin:0 0 2px;font-size:19px;line-height:1.5;font-weight:650;color:var(--ink);transition:color .2s}
+.repos h3{margin:0 0 4px;font-size:24px;line-height:1.35;letter-spacing:-.02em;font-weight:650;color:var(--ink);transition:color .2s}
 .repos span,.repos p{font-size:14px;color:var(--soft)}.repos p{margin:0;grid-column:1/-1}
 .works .hash+.hash{margin-top:2px}.hash.how b{color:#db9a62}.hash.from b{color:#b87a56}
 .hash b{white-space:nowrap;font-weight:500;color:var(--acc);margin-right:10px}
