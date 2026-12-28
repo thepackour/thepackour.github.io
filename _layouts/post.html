@@ -1,0 +1,14 @@
+---
+layout: default
+---
+ <article>
+  {%- assign path = '' %}
+  <div class="crumb">{% for c in page.categories %}{% if forloop.first %}{% assign path = c %}{% else %} / {% assign path = path | append: '/' | append: c %}{% endif %}<a href="{{ '/posts/' | relative_url }}?c={{ path | url_encode }}">{{ c | escape }}</a>{% endfor %}</div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y. %-m. %-d.' }}</time>{% for t in page.tags %}<button data-g="{{ t | escape }}">#{{ t | escape }}</button>{% endfor %}</div>
+  <div class="body">
+{{ content }}
+  </div>
+  <nav class="near" aria-label="다른 글"><a href="{{ '/posts/' | relative_url }}"><small>목록</small>글 목록으로</a>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{{ page.previous.title | escape }}</a>{% endif %}</nav>
+ </article>
+ <aside class="rail" id="tocrail" hidden><div><h3>목차</h3><nav class="toc" id="toc" aria-label="목차"></nav></div></aside>

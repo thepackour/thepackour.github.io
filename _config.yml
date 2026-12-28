@@ -1,3 +1,34 @@
-theme: jekyll-theme-minimal
-title: thepackour's homepage
-description: description
+# 블로그 이름과 프로필. 여기를 고치면 모든 화면에 반영됩니다.
+title: DEV-LOG
+description: 한지성의 개발 블로그
+
+profile:
+  name: 한지성
+  github: thepackour
+  bio: 중앙대학교 소프트웨어학부 2학년 재학 중
+  image: /assets/img/profile.png
+
+# 왼쪽 아래 링크
+links:
+  - name: sublumen.xyz
+    url: https://sublumen.xyz
+  - name: GitHub
+    url: https://github.com/thepackour
+
+# 첫 화면의 저장소. 공개 저장소를 GitHub에서 최근 업데이트 순으로 불러옵니다.
+repositories:
+  show: 6
+  hide: [thepackour.github.io]
+
+# 아래는 사이트를 만드는 데 쓰는 설정입니다.
+url: https://thepackour.github.io
+lang: ko
+timezone: Asia/Seoul
+theme: null
+permalink: /posts/:title/
+kramdown:
+  auto_id_prefix: "h-"
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
+exclude: [README.md]
