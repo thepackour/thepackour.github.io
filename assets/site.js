@@ -87,7 +87,7 @@ if(reel){
 // ---- 첫 화면: 공개 저장소를 GitHub에서 불러온다. 요청 한도가 있어 10분 동안은 받아 둔 것을 쓴다 ----
 const box=$('repos');
 // 태그는 what, how, from 순서로 한 줄씩. 없는 종류는 건너뛴다
-const rows=tags=>['what','how','from'].filter(k=>tags[k]?.length).map(k=>`<p class="hash">${tags[k].map(t=>`<b>#${esc(t)}</b>`).join(" ")}</p>`).join('');
+const rows=tags=>['what','how','from'].filter(k=>tags[k]?.length).map(k=>`<p class="hash ${k}">${tags[k].map(t=>`<b>#${esc(t)}</b>`).join(" ")}</p>`).join('');
 if(box)(async()=>{
  const{user,show}=box.dataset,hide=JSON.parse(box.dataset.hide)||[],tags=JSON.parse(box.dataset.tags)||{},key='repos-'+user;let all;
  try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Date.now()-s.at<6e5)all=s.all}catch{}
