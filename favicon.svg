@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 터미널 프롬프트 >_ : 금색 획과 바깥으로 번지는 빛 -->
+  <style>
+    .line { stroke: #d08a1c }
+    .glow { stroke: #e2a02e }
+    @media (prefers-color-scheme: dark) {
+      .line { stroke: #ffcb5c }
+      .glow { stroke: #ffa91f }
+    }
+  </style>
+  <defs>
+    <filter id="b" filterUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <path id="p" d="M4.22 8.26l6.16 6.32-6.16 6.32M17.9 23.74h9.88"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#p" class="glow" stroke-width="4.6" filter="url(#b)"/>
+    <use href="#p" class="line" stroke-width="3.2"/>
+  </g>
+</svg>
