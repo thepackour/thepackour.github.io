@@ -9,9 +9,9 @@ tags: [AWS, Vultr, 서버 마이그레이션]
 
 ## 기존 서버 비용
 
-![6/1 ~ 8/31 사용량 유형 기준. 사용량 유형 없음은 세금.](/assets/img/2026-12-30-zeropage-vultr-migration-1-cost1.jpg)
+![6/1 ~ 8/31 사용량 유형 기준. 사용량 유형 없음은 세금.](/assets/img/2026-12-30-zeropage-vultr-migration-1-cost1.png)
 
-![9/1 ~ 11/30 사용량 유형 기준. 사용량 유형 없음은 세금.](/assets/img/2026-12-30-zeropage-vultr-migration-1-cost2.jpg)
+![9/1 ~ 11/30 사용량 유형 기준. 사용량 유형 없음은 세금.](/assets/img/2026-12-30-zeropage-vultr-migration-1-cost2.png)
 
 주요 항목은 아래와 같았다. (하루 평균 비용)
 
@@ -130,7 +130,7 @@ sync_dir /data/html --exclude='/moniwiki/data/cache/*' --exclude='/mattermost2'
 그리고 기존 서버의 도커 이미지를 압축하여 새 서버로 보낸 뒤 이미지가 잘 로드되었는지 확인한다.
 
 ```bash
-ssh -i "$KEY" "$OLD" 'docker save $(docker ps --format "{{.Image}}" | sort -u) | zstd -T1' | 
+ssh -i "$KEY" "$OLD" 'docker save $(docker ps --format "{% raw %}{{.Image}}{% endraw %}" | sort -u) | zstd -T1' | 
 zstd -d | docker load
 
 docker compose config --images 2>/dev/null | sort -u | while read -r i; do
