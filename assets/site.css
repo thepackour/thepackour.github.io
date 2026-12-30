@@ -98,6 +98,8 @@ article h1{margin:12px 0 14px;color:var(--ink);font-size:clamp(27px,3vw,37px);li
 .body blockquote>:last-child{margin-bottom:0}.body blockquote{margin:0 0 1.5em;padding-left:18px;border-left:3px solid var(--acc);font-weight:500;color:var(--ink)}
 .body table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;margin:0 0 1.8em;font-size:15.5px}
 .body td,.body th{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+:is(.body,.toc) .katex{font-size:1.12em;overflow-wrap:normal}.body .katex{color:var(--ink)}.katex .hangul_fallback{font-family:var(--sans);font-size:.9em}
+.body .katex-display{margin:1.6em 0;padding:4px 0;overflow-x:auto;overflow-y:hidden}
 .near{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;padding-top:26px;border-top:1px solid var(--line);font-size:15px}
 .near a:hover{color:var(--acc)}.near small{display:block;color:var(--soft);font-size:13px}.near a+a{text-align:right}
 
